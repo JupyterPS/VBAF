@@ -255,7 +255,7 @@ Phase 10-27 -- Enterprise: see WHAT agents can do
 
 ## Verdicts -- tested on public data
 
-VBAF is tested before it is offered. 15 locked tests on public data show where it beats a simple rule (wear that builds up over time and varies from unit to unit) and where a simple rule is enough. Every test, including the NO verdicts, is in [VERDICTS.md](VERDICTS.md).
+VBAF is tested before it is offered. 16 locked tests on public data show where it beats a simple rule (wear that builds up over time and varies from unit to unit) and where a simple rule is enough. Every test, including the NO verdicts, is in [VERDICTS.md](VERDICTS.md).
 
 **History cleanup 2026-11-12:** personal files that were committed between March and June 2026, and the meter data for B11, were removed from the whole git history at the owner's request. Commit hashes from before the cleanup have changed. The kernel commit a64f2c3 is now 96d7499, and the kernel files are unchanged (VBAF.Core.AllClasses.ps1 blob eda3fa8, VBAF.Core.FastNet.ps1 blob 6aa3285).
 

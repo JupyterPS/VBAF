@@ -19,6 +19,7 @@ Every new use of VBAF gets an honest verdict before it is offered to anyone. The
 | B20 | Truck maintenance on real data: how close is Component X to repair, judged from the readouts so far | SCANIA Component X, 23,550 real trucks for training (test: 5,045 trucks) | Always warn at the highest level (no AI) | 8.7 % lower cost (required: 10 %) | **NO** (2026-11-11) |
 | B05 | Battery wear: when to replace a lithium-ion cell, judged from its capacity at each check-up | KIT battery aging dataset (Luh and Blank), 228 lab cells under 76 operating conditions (test: 36 cells) | Replace below 90 % of the start capacity (no AI) | 22 % lower cost, 0 failures (rule: 0) | **YES** (2026-11-11) |
 | B22 | Battery wear under fast charging: when to replace a cell, judged from its capacity at each check-up | MIT, Stanford and Toyota Research Institute (Severson et al. 2019), 124 lab cells under 72 fast-charging policies (test batch not used) | Replace below 84.5 % of nominal capacity (no AI) | At most 1.3 % lower cost possible, even with perfect foresight (required: 10 %) | **NO** at lamp 2, no test (2026-11-11) |
+| B21 | Disk warning: repeat of the lab disk brain, frozen in advance, on a quarter it had never seen | Backblaze Drive Stats Q3 2026, 366,998 drives (test: 3,231,357 weekly examples, snapshots 2026-07-01 to 2026-08-26) | No alarm (no AI) | 5.7 % lower cost at cost ratio 10 (the lab saw 5.2 %); the gain is above zero by 2 standard errors, which was the criterion (no 10 % bar) | **YES, with caveat** (2026-12-16) |
 
 **B12 caveat:** the engine VBAF serviced last had only 1 cycle left. The brain goes all the way to the edge, so a real installation needs a safety margin, set during a shadow period before it is trusted.
 
@@ -50,6 +51,8 @@ Every new use of VBAF gets an honest verdict before it is offered to anyone. The
 
 **B22 note:** lab cells again, from a second lab. The rule replaces each cell at the first check-up below 84.5 % of nominal capacity, and on selection it lost only 10 of 792 possible check-ups against perfect foresight. Even a brain that knew the future could be at most 1.3 % cheaper on selection (2.1 % on training), so the locked 10 % was out of reach. The leg was closed at lamp 2 (is there room for a brain?) without building a brain or running the test. Where wear is even and uniform, a simple threshold is enough; B05 had room for a brain because its cells aged under 76 different conditions.
 
+**B21 note:** the disk brain from the VBAF Backblaze lab was frozen and tested once on a quarter it had never seen. It saved 5.7 % against no alarm at cost ratio 10, close to the lab 5.2 %, and the saving is above zero (V - 2 SE = 320 kr per 1000 examples). The bar was lower than in the other benches: the gain only had to be above zero, not 10 %. The brain catches few of the failing drives (433 of 2,882 positive examples) and wins because a missed failure costs ten times an alarm. At cost ratio 5 the result is undecided; it holds from ratio 10 and up.
+
 Cost model for B12: planned service = 1, failure = 10. Data: A. Saxena, K. Goebel, D. Simon and N. Eklund, Damage Propagation Modeling for Aircraft Engine Run-to-Failure Simulation, PHM08 (NASA).
 
 Data for B01: Energi Data Service, Energinet (dataset Elspotprices, price area DK2, EUR/MWh).
@@ -79,3 +82,5 @@ Data for B20: T. Lindgren, O. Steinert, O. Andersson Reyna, Z. Kharazian and S. 
 Data for B05: M. Luh and T. Blank, Comprehensive battery aging dataset: capacity and impedance fade measurements of a lithium-ion NMC/C-SiO cell, version 2, KIT, DOI 10.35097/1969, CC BY 4.0. Cost model: replacement = 1, failure = 10, per check-up run.
 
 Data for B22: K. A. Severson et al., Data-driven prediction of battery cycle life before capacity degradation, Nature Energy 4, 383-391 (2019); data from data.matr.io/1 (Toyota Research Institute), CC BY 4.0. Processed: check-ups every 25 cycles, cells excluded and merged as in the notebook Load Data.ipynb by the authors. Cost model: replacement = 1, failure = 10, per check-up run.
+
+Data for B21: Backblaze Drive Stats, Q3 2026 (data_Q3_2026.zip), published by Backblaze at https://www.backblaze.com/drivestats/. Used under the Backblaze terms: the source is cited here and the data itself is not sold. The brain is the lab disk brain brain-go-1, frozen. Cost model: alarm = 1000, missed failure within 30 days = 10 x 1000 (cost ratio 10), per weekly drive example.
